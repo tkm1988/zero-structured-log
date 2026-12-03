@@ -30,3 +30,15 @@ jobs:
       - run: npm ci
       # Same jobs as the local pre-commit hook, but over every tracked file.
       - run: lefthook run pre-commit --all-files
+
+  # The ruleset requires only this job, so new jobs need no ruleset change.
+  # always() keeps it running when a needed job fails, because a skipped required check counts as passing.
+  # Skipped jobs pass here so that jobs with their own if: conditions do not block merging.
+  ci-ok:
+    if: always()
+    needs: [test, lint]
+    runs-on: ubuntu-slim
+    steps:
+      - name: Fail if any needed job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
