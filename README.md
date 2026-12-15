@@ -5,14 +5,17 @@
 English | [日本語](docs/README.ja.md) | [简体中文](docs/README.zh-CN.md) | [Español](docs/README.es.md)
 
 > [!CAUTION]
-> zero-structured-log cannot write logs from an HTTP server yet, because of limitations in zero 0.3.4.
-> The logger and request ID helpers work, but a server has no place to write the log lines.
-> zero-structured-log works today in programs other than servers, such as command-line tools for Linux ([examples/cli](examples/cli)).
+> zero-structured-log targets zero 0.3.4 only.
+> zero v0.10.0 replaced the source language with programs written as machine code, so `.0` files and `use` no longer exist upstream.
+> See the [zero v0.10.0 release](https://github.com/vercel-labs/zerolang/releases/tag/v0.10.0).
+> Whether zero-structured-log continues will depend on where zero goes next.
+>
+> On zero 0.3.4, zero-structured-log cannot write logs from an HTTP server, because a handler has no place to write the log lines.
+> It works in programs other than servers, such as command-line tools for Linux ([examples/cli](examples/cli)).
 > Builds for macOS cannot use the clock or random numbers.
-> zero-structured-log will add server support when zero makes it possible.
 > zero itself is experimental and not ready for production. See [Limitations in zero 0.3.4](#limitations-in-zero-034).
 
-A structured logger and request ID helpers for [zerolang](https://github.com/vercel-labs/zerolang).
+A structured logger and request ID helpers for [zerolang](https://github.com/vercel-labs/zerolang) 0.3.4.
 It writes one JSON object per line (JSON Lines), with any number of fields and a timestamp.
 
 The standard `std.log` can write only one key and value per line.
