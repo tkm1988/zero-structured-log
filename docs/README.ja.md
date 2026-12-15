@@ -5,14 +5,18 @@
 [English](../README.md) | 日本語 | [简体中文](README.zh-CN.md) | [Español](README.es.md)
 
 > [!CAUTION]
-> zero 0.3.4 の制約により、HTTP サーバーからはまだログを出力できません。
-> ロガーとリクエスト ID の部品は動きますが、サーバーにはログ行の出力先がありません。
-> Linux 向けのコマンドラインツールなど、サーバー以外のプログラムでは今でも使えます（[examples/cli](../examples/cli)）。
+> zero-structured-log は zero 0.3.4 専用です。
+> zero は v0.10.0 でソース言語をやめ、プログラムを機械語で直接書く方式に変わりました。
+> そのため上流には `.0` ファイルも `use` もありません。
+> 詳しくは [zero v0.10.0 のリリース](https://github.com/vercel-labs/zerolang/releases/tag/v0.10.0) を参照してください。
+> 今後の開発を続けるかどうかは、上流の動きを見て判断します。
+>
+> zero 0.3.4 では、HTTP サーバーからログを出力できません。ハンドラーにログ行の出力先が無いためです。
+> Linux 向けのコマンドラインツールなど、サーバー以外のプログラムでは使えます（[examples/cli](../examples/cli)）。
 > macOS 向けのビルドでは、時刻と乱数を使えません。
-> zero で可能になり次第、サーバーにも対応します。
 > zero 自体も実験段階で、本番での利用には向きません。詳しくは [zero 0.3.4 での制約](#zero-034-での制約) を参照してください。
 
-[zerolang](https://github.com/vercel-labs/zerolang) 向けの構造化ロガーと、リクエスト ID の部品です。
+[zerolang](https://github.com/vercel-labs/zerolang) 0.3.4 向けの構造化ロガーと、リクエスト ID の部品です。
 1 行 1 JSON（JSON Lines）で、複数のフィールドとタイムスタンプを持つログを書けます。
 
 標準の `std.log` は 1 行に 1 つのキーと値しか書けません。
