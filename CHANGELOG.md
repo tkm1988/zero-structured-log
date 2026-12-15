@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Copy `src/zero_structured_log.0` instead of `src/zelog.0`, and import it with `use zero_structured_log` instead of `use zelog`.
 - The README now states that zero-structured-log targets zero 0.3.4 only, because zero v0.10.0 removed the source language.
   - It no longer promises server support. Whether development continues will depend on where zero goes next.
+- `SECURITY.md` now states that no version receives security fixes, and no longer offers a way to report vulnerabilities.
 
 ### Added
 
